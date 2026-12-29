@@ -1,3 +1,4 @@
+import json
 import subprocess
 import unittest
 import os
@@ -25,9 +26,9 @@ class TestBuild(TestCMake):
     
     def test_compile_commands(self):
         self.build_cmake("test_compile_commands")
-        # verify file exists
-        self.assertTrue(os.path.exists("test_compile_commands/build/compile_commands.json"),
-                        "compile_commands.json does not exist")
+        with open("test_compile_commands/build/compile_commands.json", encoding="utf-8") as f:
+            sources = [os.path.basename(entry["file"]) for entry in json.load(f)]
+        self.assertCountEqual(sources, ["app.cpp", "main.cpp"])
 
     def test_cmake_package(self):
         # Build project that contains a raw CMake package (microlog) inside components
