@@ -34,6 +34,8 @@ endfunction()
 function(target_sources_directory TARGETNAME SOURCE_DIR)
     cmake_parse_arguments(arg "INTERFACE" "" "" ${ARGN})
     file(GLOB_RECURSE SOURCES "${SOURCE_DIR}/*.cpp" "${SOURCE_DIR}/*.c")
+    # CMake's compiler checks define their own main() in nested build trees.
+    list(FILTER SOURCES EXCLUDE REGEX "/CMakeFiles/")
     message(DEBUG "[target_sources_directory] ${TARGETNAME} sources: ${SOURCES}")
     if (arg_INTERFACE)
         target_sources(${TARGETNAME} INTERFACE ${SOURCES})

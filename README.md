@@ -244,6 +244,8 @@ target_link_components(<target> [PATH <path>...] [NAME <name>...])
 add_component_set([PATH <path>] [COMPONENTS ...] [REGISTER_ALL])
 ```
 
+Source discovery skips `CMakeFiles/` directories, so you can use `SOURCE_DIR "."` with a nested build directory.
+
 📖 [Complete API Documentation](docs/api.md)
 
 ## Examples
